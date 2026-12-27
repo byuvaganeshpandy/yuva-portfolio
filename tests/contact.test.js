@@ -624,3 +624,21 @@ test('Vercel api/health.js and api/contact/config.js never leak secrets', () => 
   }
 });
 
+test('Mailer supports CONTACT_TO_EMAIL environment variable', () => {
+  const { getMailConfig } = require('../src/services/mailer');
+  const restore = setEnv({
+    RESEND_API_KEY: 're_mock_key_value',
+    CONTACT_TO_EMAIL: 'destination@example.com',
+    CONTACT_RECEIVER_EMAIL: undefined,
+    CONTACT_FROM_EMAIL: 'Portfolio <contact@example.com>',
+  });
+  try {
+    const cfg = getMailConfig();
+    assert.equal(cfg.configured, true);
+    assert.equal(cfg.receiverEmail, 'destination@example.com');
+    assert.deepEqual(cfg.missing, []);
+  } finally {
+    restore();
+  }
+});
+

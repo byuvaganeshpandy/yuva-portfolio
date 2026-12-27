@@ -11,12 +11,16 @@ const RESEND_API_URL = 'https://api.resend.com/emails';
  */
 function getMailConfig() {
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
-  const receiverEmail = (process.env.CONTACT_RECEIVER_EMAIL || '').trim();
+  const receiverEmail = (
+    process.env.CONTACT_TO_EMAIL ||
+    process.env.CONTACT_RECEIVER_EMAIL ||
+    ''
+  ).trim();
   const fromEmail = (process.env.CONTACT_FROM_EMAIL || '').trim();
 
   const missing = [];
   if (!apiKey) missing.push('RESEND_API_KEY');
-  if (!receiverEmail) missing.push('CONTACT_RECEIVER_EMAIL');
+  if (!receiverEmail) missing.push('CONTACT_TO_EMAIL');
   if (!fromEmail) missing.push('CONTACT_FROM_EMAIL');
 
   return {
