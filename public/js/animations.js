@@ -45,8 +45,93 @@
     return el;
   }
 
+  // Subtle GPU-accelerated scroll progress bar at top of viewport
+  function initScrollProgress() {
+    if (document.querySelector('.scroll-progress-bar')) return;
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    let ticking = false;
+    function updateBar() {
+      ticking = false;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      bar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    }
+
+    updateBar();
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateBar);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Subtle active-section navigation indicator (Scrollspy)
+  function initActiveNav() {
+    const navLinks = Array.from(
+      document.querySelectorAll('header nav a[href^="#"]')
+    );
+    if (navLinks.length === 0 || !('IntersectionObserver' in window)) return;
+
+    const sectionIds = Array.from(
+      new Set(
+        navLinks
+          .map(function (a) { return a.getAttribute('href').slice(1); })
+          .filter(Boolean)
+      )
+    );
+    const sections = sectionIds
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    if (sections.length === 0) return;
+
+    function setActive(id) {
+      navLinks.forEach(function (link) {
+        const match = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('nav-active', match);
+        if (match) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    setActive(sections[0].id);
+
+    const spy = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-35% 0px -55% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach(function (sec) {
+      spy.observe(sec);
+    });
+  }
+
   function initAnimations() {
-    // 1. Hero section — staggered CSS keyframe entrance (no JS paint race)
+    // Always activate subtle active nav indicator
+    initActiveNav();
+
+    // 1. Hero section — staggered CSS keyframe entrance
     const hero = document.querySelector('#home');
     if (hero) {
       const heroTextCol = hero.querySelector('.lg\\:col-span-7, .lg\\:col-span-8');
@@ -68,7 +153,9 @@
       return;
     }
 
-    // 2. About section — heading, bio copy, portrait (scale-up), and interest cards
+    initScrollProgress();
+
+    // 2. About section — heading, bio copy, portrait (scale-up), and interest tiles
     const about = document.querySelector('#about');
     if (about) {
       about.querySelectorAll('h2, h3').forEach(function (h) {
@@ -121,7 +208,7 @@
       });
     }
 
-    // 5. Experience (slide-right) & Education (slide-left / fade-up)
+    // 5. Experience (slide-right) & Education (slide-left)
     const experience = document.querySelector('#experience');
     if (experience) {
       const cols = experience.querySelectorAll('.lg\\:col-span-6');
@@ -171,18 +258,16 @@
     const targets = Array.from(document.querySelectorAll('.anim-reveal'));
     if (targets.length === 0) return;
 
-    // Fallback when IntersectionObserver is unavailable
     if (!('IntersectionObserver' in window)) {
       targets.forEach(revealElement);
       return;
     }
 
-    // Play-once IntersectionObserver (zero scroll event listeners for max 60fps performance)
+    // Play-once IntersectionObserver with skipped-above-viewport protection
     const observer = new IntersectionObserver(
       function (entries) {
         let highestRevealedBottom = -Infinity;
         entries.forEach(function (entry) {
-          // Reveal elements entering viewport OR jumped past above the viewport (e.g. navbar anchor links)
           if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             revealElement(entry.target);
             observer.unobserve(entry.target);
@@ -191,7 +276,6 @@
             }
           }
         });
-        // Also ensure no earlier element above the current viewport stays stuck at opacity: 0
         if (highestRevealedBottom > -Infinity) {
           targets.forEach(function (el) {
             if (el.classList.contains('is-visible')) return;
@@ -211,7 +295,6 @@
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
     targets.forEach(function (el) {
       const rect = el.getBoundingClientRect();
-      // Reveal elements already inside OR above the viewport on initial load
       if (rect.top < vh * 0.95) {
         revealElement(el);
       } else {

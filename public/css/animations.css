@@ -1,4 +1,4 @@
-/* Cupertino Pro — Progressive Scroll-Triggered Animations
+/* Cupertino Pro — Progressive Scroll-Triggered & Interaction Animations
  * Elements remain 100% visible if JavaScript fails or prefers-reduced-motion is enabled.
  */
 
@@ -12,14 +12,23 @@ body {
     background-position: 0% 0%, 100% 0%, 0 0;
   }
   50% {
-    background-position: 6% 4%, 94% 6%, 0 0;
+    background-position: 7% 5%, 93% 7%, 0 0;
+  }
+}
+
+@keyframes spotlightDrift {
+  0%, 100% {
+    background-position: 100% 0%, 0% 100%;
+  }
+  50% {
+    background-position: 92% 8%, 8% 92%;
   }
 }
 
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 45px, 0);
+    transform: translate3d(0, 40px, 0);
   }
   to {
     opacity: 1;
@@ -30,7 +39,7 @@ body {
 @keyframes heroScaleUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 20px, 0) scale(0.96);
+    transform: translate3d(0, 18px, 0) scale(0.95);
   }
   to {
     opacity: 1;
@@ -38,7 +47,30 @@ body {
   }
 }
 
-/* Above-the-fold Hero animations via pure CSS keyframes (no JS race condition) */
+/* Subtle top scroll progress bar (GPU scaleX, zero layout shift) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #3E90FF 0%, #AAC7FF 55%, #C2C1FF 100%);
+  box-shadow: 0 0 10px rgba(62, 144, 255, 0.45);
+  will-change: transform;
+}
+
+/* Active-section navigation pill indicator */
+header nav a.nav-active {
+  color: #AAC7FF !important;
+  background-color: rgba(62, 144, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(170, 199, 255, 0.25);
+}
+
+/* Above-the-fold Hero animations via pure CSS keyframes */
 .js-anim-ready .anim-hero-up {
   opacity: 0;
   animation: heroFadeUp 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) forwards;
@@ -63,7 +95,7 @@ body {
   will-change: opacity, transform;
 }
 
-/* Requested animation variants */
+/* Scroll-reveal variants */
 .js-anim-ready .anim-reveal.anim-fade-up:not(.is-visible) {
   transform: translate3d(0, 45px, 0);
 }
@@ -84,12 +116,12 @@ body {
   transform: translate3d(0, 0, 0) scale(0.96);
 }
 
-/* Smooth 800ms deceleration — preserves .ios-spring hover colors/borders */
+/* Smooth 800ms deceleration — preserves .ios-spring hover colors/borders/shadows */
 .js-anim-ready .anim-reveal {
-  transition-property: opacity, transform, background-color, border-color, color;
-  transition-duration: 800ms, 800ms, 280ms, 280ms, 280ms;
+  transition-property: opacity, transform, background-color, border-color, color, box-shadow;
+  transition-duration: 800ms, 800ms, 280ms, 280ms, 280ms, 320ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--anim-delay, 0ms), var(--anim-delay, 0ms), 0ms, 0ms, 0ms;
+  transition-delay: var(--anim-delay, 0ms), var(--anim-delay, 0ms), 0ms, 0ms, 0ms, 0ms;
 }
 
 .js-anim-ready .anim-reveal.is-visible {
@@ -97,21 +129,32 @@ body {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Once revealed, clear delay & will-change so hover micro-interactions stay instant */
+/* Once revealed, reset delay & will-change so hover micro-interactions stay instant */
 .js-anim-ready .anim-reveal.is-visible.anim-done {
   transition-duration: 300ms;
   transition-delay: 0ms;
   will-change: auto;
 }
 
-/* Subtle ambient drift on hero mesh background */
+/* Restrained ambient blue gradient drift */
 .js-anim-ready .bg-hero-mesh {
   animation: heroGlowDrift 18s ease-in-out infinite;
 }
 
+.js-anim-ready .bg-spotlight-glow {
+  animation: spotlightDrift 22s ease-in-out infinite;
+}
+
+/* Premium restrained hover lift + subtle blue accent glow on project & skill cards */
+#projects article:hover,
+#skills article:hover,
+#achievements article:hover {
+  box-shadow: 0 14px 36px -14px rgba(62, 144, 255, 0.24), 0 0 0 1px rgba(170, 199, 255, 0.14);
+}
+
 /* Smooth project image zoom on card hover */
 article .aspect-video img {
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Expandable Get in Touch Dropdown Panel */
@@ -154,11 +197,13 @@ textarea:focus-visible {
     will-change: auto !important;
   }
 
-  .js-anim-ready .bg-hero-mesh {
+  .js-anim-ready .bg-hero-mesh,
+  .js-anim-ready .bg-spotlight-glow {
     animation: none !important;
   }
 
-  article .aspect-video img {
+  article .aspect-video img,
+  .scroll-progress-bar {
     transition: none !important;
   }
 }
