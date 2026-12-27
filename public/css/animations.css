@@ -2,6 +2,11 @@
  * Elements remain 100% visible if JavaScript fails or prefers-reduced-motion is enabled.
  */
 
+html,
+body {
+  overflow-x: clip;
+}
+
 @keyframes heroGlowDrift {
   0%, 100% {
     background-position: 0% 0%, 100% 0%, 0 0;
@@ -9,6 +14,41 @@
   50% {
     background-position: 6% 4%, 94% 6%, 0 0;
   }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroScaleIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Above-the-fold Hero animations run via pure CSS keyframes (no JS race condition) */
+.js-anim-ready .anim-hero-up {
+  opacity: 0;
+  animation: heroFadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) forwards;
+  will-change: opacity, transform;
+}
+
+.js-anim-ready .anim-hero-scale {
+  opacity: 0;
+  animation: heroScaleIn 780ms cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 120ms) forwards;
+  will-change: opacity, transform;
 }
 
 /* Base visible state when JS is disabled */
@@ -24,7 +64,7 @@
 }
 
 .js-anim-ready .anim-reveal.anim-fade-up:not(.is-visible) {
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 32px, 0);
 }
 
 .js-anim-ready .anim-reveal.anim-fade-in:not(.is-visible) {
@@ -32,23 +72,23 @@
 }
 
 .js-anim-ready .anim-reveal.anim-scale-in:not(.is-visible) {
-  transform: translate3d(0, 14px, 0) scale(0.97);
+  transform: translate3d(0, 18px, 0) scale(0.96);
 }
 
 .js-anim-ready .anim-reveal.anim-slide-right:not(.is-visible) {
-  transform: translate3d(-18px, 0, 0);
+  transform: translate3d(-24px, 0, 0);
 }
 
 .js-anim-ready .anim-reveal.anim-slide-left:not(.is-visible) {
-  transform: translate3d(18px, 0, 0);
+  transform: translate3d(24px, 0, 0);
 }
 
-/* Smooth Apple-grade spring deceleration when revealed */
+/* Smooth Apple-grade spring reveal — preserves .ios-spring hover colors/borders */
 .js-anim-ready .anim-reveal {
-  transition-property: opacity, transform;
-  transition-duration: 620ms;
+  transition-property: opacity, transform, background-color, border-color, color;
+  transition-duration: 680ms, 680ms, 280ms, 280ms, 280ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--anim-delay, 0ms);
+  transition-delay: var(--anim-delay, 0ms), var(--anim-delay, 0ms), 0ms, 0ms, 0ms;
 }
 
 .js-anim-ready .anim-reveal.is-visible {
@@ -56,12 +96,24 @@
   transform: translate3d(0, 0, 0) scale(1);
 }
 
+/* Once revealed, reset transform/opacity delay so hover interactions feel instant */
+.js-anim-ready .anim-reveal.is-visible.anim-done {
+  transition-duration: 300ms;
+  transition-delay: 0ms;
+  will-change: auto;
+}
+
 /* Subtle ambient drift on hero mesh background */
 .js-anim-ready .bg-hero-mesh {
   animation: heroGlowDrift 18s ease-in-out infinite;
 }
 
-/* Consistent focus ring for keyboard accessibility on action links */
+/* Smooth project image zoom on card hover */
+article .aspect-video img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Consistent focus ring for keyboard accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -72,16 +124,23 @@ textarea:focus-visible {
 
 /* Strictly respect user reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  .js-anim-ready .anim-hero-up,
+  .js-anim-ready .anim-hero-scale,
   .js-anim-ready .anim-reveal,
   .js-anim-ready .anim-reveal:not(.is-visible),
   .js-anim-ready .anim-reveal.is-visible {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
     transition: none !important;
     will-change: auto !important;
   }
 
   .js-anim-ready .bg-hero-mesh {
     animation: none !important;
+  }
+
+  article .aspect-video img {
+    transition: none !important;
   }
 }

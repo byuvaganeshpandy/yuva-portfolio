@@ -6,115 +6,182 @@
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Guard against duplicate initialization
+  if (root.dataset.animInitialized === 'true') return;
+  root.dataset.animInitialized = 'true';
+
   // Enable progressive enhancement styles immediately
   root.classList.add('js-anim-ready');
 
   function revealElement(el) {
+    if (el.classList.contains('is-visible')) return;
     el.classList.add('is-visible');
+    const delay = parseInt(el.style.getPropertyValue('--anim-delay') || '0', 10) || 0;
+    window.setTimeout(function () {
+      el.classList.add('anim-done');
+    }, delay + 720);
   }
 
   function register(el, variant, delayMs) {
     if (!el || el.classList.contains('anim-reveal')) return el;
     el.classList.add('anim-reveal', variant || 'anim-fade-up');
     if (typeof delayMs === 'number' && delayMs > 0) {
-      el.style.setProperty('--anim-delay', Math.min(delayMs, 480) + 'ms');
+      el.style.setProperty('--anim-delay', Math.min(delayMs, 420) + 'ms');
+    }
+    return el;
+  }
+
+  function registerHero(el, variant, delayMs) {
+    if (!el || el.classList.contains('anim-hero-up') || el.classList.contains('anim-hero-scale')) {
+      return el;
+    }
+    el.classList.add(variant || 'anim-hero-up');
+    if (typeof delayMs === 'number' && delayMs > 0) {
+      el.style.setProperty('--anim-delay', Math.min(delayMs, 520) + 'ms');
     }
     return el;
   }
 
   function initAnimations() {
-    // 1. Hero section — crisp staggered entrance
+    // 1. Hero section — reliable pure CSS keyframe entrance
     const hero = document.querySelector('#home');
     if (hero) {
-      const heroChildren = hero.querySelectorAll(
-        'h1, h2, p, .flex.flex-wrap.items-center.gap-3, .flex.flex-wrap.gap-3, .flex.flex-wrap.gap-2, .lg\\:col-span-5, .lg\\:col-span-4'
-      );
-      let heroDelay = 40;
-      heroChildren.forEach(function (el) {
-        if (el.closest('[aria-hidden="true"]')) return;
-        const isMedia = el.matches('.lg\\:col-span-5, .lg\\:col-span-4');
-        register(el, isMedia ? 'anim-scale-in' : 'anim-fade-up', heroDelay);
-        heroDelay += 70;
+      const heroTextCol = hero.querySelector('.lg\\:col-span-7, .lg\\:col-span-8');
+      if (heroTextCol) {
+        let heroDelay = 60;
+        Array.from(heroTextCol.children).forEach(function (child) {
+          if (child.getAttribute('aria-hidden') === 'true') return;
+          registerHero(child, 'anim-hero-up', heroDelay);
+          heroDelay += 90;
+        });
+      }
+      const heroVisualCol = hero.querySelector('.lg\\:col-span-5, .lg\\:col-span-4');
+      if (heroVisualCol) {
+        registerHero(heroVisualCol, 'anim-hero-scale', 180);
+      }
+    }
+
+    // If user prefers reduced motion, stop after adding hero classes (CSS disables motion)
+    if (prefersReduced) {
+      return;
+    }
+
+    // 2. About section — heading, bio copy, and info cards
+    const about = document.querySelector('#about');
+    if (about) {
+      about.querySelectorAll('h2').forEach(function (h) {
+        register(h, 'anim-fade-up', 0);
+      });
+      const aboutIntro = about.querySelectorAll('.lg\\:col-span-4 p, .lg\\:col-span-8 > p');
+      aboutIntro.forEach(function (p, i) {
+        register(p, 'anim-fade-up', 80 + i * 60);
+      });
+      const aboutCards = about.querySelectorAll('.rounded-xl');
+      aboutCards.forEach(function (card, i) {
+        register(card, 'anim-fade-up', (i % 3) * 90);
       });
     }
 
-    // 2. About, Skills, Experience, Achievements, Contact sections
-    const sectionSelectors = [
-      { id: '#about', cardSelector: 'article, .rounded-xl, .rounded-lg' },
-      { id: '#skills', cardSelector: 'article, .rounded-xl' },
-      { id: '#experience', cardSelector: 'article, .rounded-xl, li' },
-      { id: '#achievements', cardSelector: 'article, .rounded-xl' },
-      { id: '#contact', cardSelector: '.rounded-xl' },
-    ];
+    // 3. Skills section — staggered skill cards
+    const skills = document.querySelector('#skills');
+    if (skills) {
+      skills.querySelectorAll('h2').forEach(function (h) {
+        register(h, 'anim-fade-up', 0);
+        if (h.nextElementSibling && h.nextElementSibling.tagName === 'P') {
+          register(h.nextElementSibling, 'anim-fade-up', 80);
+        }
+      });
+      skills.querySelectorAll('article').forEach(function (card, i) {
+        register(card, 'anim-fade-up', (i % 3) * 85);
+      });
+    }
 
-    sectionSelectors.forEach(function (cfg) {
-      const section = document.querySelector(cfg.id);
-      if (!section) return;
+    // 4. Projects section — individual card reveals + subtle image scale-in
+    const projects = document.querySelector('#projects');
+    if (projects) {
+      projects.querySelectorAll('h2, h3').forEach(function (h) {
+        if (h.closest('article')) return;
+        register(h, 'anim-fade-up', 0);
+        if (h.nextElementSibling && h.nextElementSibling.tagName === 'P') {
+          register(h.nextElementSibling, 'anim-fade-up', 80);
+        }
+      });
+      projects.querySelectorAll('article').forEach(function (article, i) {
+        const isCompact = article.closest('.grid.md\\:grid-cols-3');
+        register(article, 'anim-fade-up', isCompact ? (i % 3) * 95 : 0);
+        const imgWrap = article.querySelector('.aspect-video');
+        if (imgWrap) {
+          register(imgWrap, 'anim-scale-in', 110);
+        }
+      });
+    }
 
-      // Section headings
-      const headings = section.querySelectorAll(':scope > div > div > h2, :scope > div > h2');
-      headings.forEach(function (h) {
+    // 5. Experience (slide-in) & Education (fade-up)
+    const experience = document.querySelector('#experience');
+    if (experience) {
+      const cols = experience.querySelectorAll('.lg\\:col-span-6');
+      cols.forEach(function (col, colIdx) {
+        const heading = col.querySelector('h2');
+        if (heading) register(heading, 'anim-fade-up', 0);
+        const variant = colIdx === 0 ? 'anim-slide-right' : 'anim-fade-up';
+        col.querySelectorAll('article, .rounded-xl').forEach(function (card, i) {
+          if (card.parentElement && card.parentElement.closest('article, .rounded-xl')) return;
+          register(card, variant, i * 95);
+        });
+      });
+    }
+
+    // 6. Achievements & Certifications — staggered reveals
+    const achievements = document.querySelector('#achievements');
+    if (achievements) {
+      achievements.querySelectorAll('h2').forEach(function (h) {
+        register(h, 'anim-fade-up', 0);
+      });
+      achievements.querySelectorAll('article, .rounded-xl').forEach(function (card, i) {
+        if (card.parentElement && card.parentElement.closest('article, .rounded-xl')) return;
+        register(card, 'anim-fade-up', (i % 3) * 85);
+      });
+    }
+
+    // 7. Contact section — smooth entrance
+    const contact = document.querySelector('#contact');
+    if (contact) {
+      contact.querySelectorAll('h2').forEach(function (h) {
         register(h, 'anim-fade-up', 0);
         if (h.nextElementSibling && h.nextElementSibling.tagName === 'P') {
           register(h.nextElementSibling, 'anim-fade-up', 70);
         }
       });
-
-      // Cards & timeline items with subtle stagger
-      const items = section.querySelectorAll(cfg.cardSelector);
-      let idx = 0;
-      items.forEach(function (item) {
-        // Avoid double-wrapping nested cards
-        if (item.parentElement && item.parentElement.closest(cfg.cardSelector)) return;
-        const variant = cfg.id === '#experience' ? 'anim-slide-right' : 'anim-fade-up';
-        register(item, variant, (idx % 4) * 75);
-        idx += 1;
-      });
-    });
-
-    // 3. Projects section — featured cards, images, and compact ML cards
-    const projects = document.querySelector('#projects');
-    if (projects) {
-      const projHeading = projects.querySelector('h2');
-      if (projHeading) {
-        register(projHeading, 'anim-fade-up', 0);
-        if (projHeading.nextElementSibling && projHeading.nextElementSibling.tagName === 'P') {
-          register(projHeading.nextElementSibling, 'anim-fade-up', 70);
-        }
-      }
-
-      const projArticles = projects.querySelectorAll('article');
-      projArticles.forEach(function (article, i) {
-        register(article, 'anim-fade-up', (i % 3) * 80);
-        const imgWrap = article.querySelector('.aspect-video');
-        if (imgWrap) {
-          register(imgWrap, 'anim-scale-in', 100);
-        }
+      contact.querySelectorAll('.rounded-xl').forEach(function (card, i) {
+        register(card, i === 0 ? 'anim-slide-right' : 'anim-slide-left', i * 100);
       });
     }
 
-    // 4. Detail pages (main sections / cards when not on home page)
+    // 8. Project detail pages (when not on home page)
     if (!hero) {
       const mainBlocks = document.querySelectorAll('main section, main article, main .rounded-xl');
       mainBlocks.forEach(function (block, i) {
-        if (block.parentElement && block.parentElement.closest('main section, main article, main .rounded-xl')) {
+        if (
+          block.parentElement &&
+          block.parentElement.closest('main section, main article, main .rounded-xl')
+        ) {
           return;
         }
-        register(block, 'anim-fade-up', (i % 4) * 70);
+        register(block, 'anim-fade-up', (i % 4) * 80);
       });
     }
 
-    // 5. Footer
+    // 9. Footer
     const footer = document.querySelector('body > div > footer, body > footer');
     if (footer) {
-      register(footer, 'anim-fade-in', 40);
+      register(footer, 'anim-fade-in', 60);
     }
 
     const targets = Array.from(document.querySelectorAll('.anim-reveal'));
     if (targets.length === 0) return;
 
-    // Reduced motion or no IntersectionObserver support: show everything immediately
-    if (prefersReduced || !('IntersectionObserver' in window)) {
+    // Fallback if IntersectionObserver is unavailable
+    if (!('IntersectionObserver' in window)) {
       targets.forEach(revealElement);
       return;
     }
@@ -129,38 +196,44 @@
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -36px 0px',
+        threshold: 0.12,
+        rootMargin: '0px 0px -60px 0px',
       }
     );
 
+    // Observe all scroll-reveal elements; reveal only ones ALREADY inside viewport on load
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-
     targets.forEach(function (el) {
       const rect = el.getBoundingClientRect();
-      // Reveal hero / above-the-fold elements cleanly on first paint
-      if (rect.top < vh * 0.96 && rect.bottom > 0) {
-        requestAnimationFrame(function () {
-          revealElement(el);
-        });
+      if (rect.top < vh * 0.92 && rect.bottom > 0) {
+        revealElement(el);
       } else {
         observer.observe(el);
       }
     });
 
-    // Safety net: ensure no element remains hidden after rapid scrolling or tall viewports
+    // Safe scroll-up / fast-jump fallback (only reveals elements genuinely inside the viewport)
+    let scrollTicking = false;
+    function checkVisibleOnScroll() {
+      scrollTicking = false;
+      const currentVh = window.innerHeight || 800;
+      targets.forEach(function (el) {
+        if (el.classList.contains('is-visible')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < currentVh * 0.88 && r.bottom > 20) {
+          revealElement(el);
+          observer.unobserve(el);
+        }
+      });
+    }
+
     window.addEventListener(
       'scroll',
       function () {
-        const currentVh = window.innerHeight || 800;
-        targets.forEach(function (el) {
-          if (el.classList.contains('is-visible')) return;
-          const r = el.getBoundingClientRect();
-          if (r.top < currentVh * 1.05) {
-            revealElement(el);
-            observer.unobserve(el);
-          }
-        });
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(checkVisibleOnScroll);
+        }
       },
       { passive: true }
     );
