@@ -127,6 +127,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .ios-spring { transition: none; }
     }
   </style>
+  <link rel="stylesheet" href="/public/css/animations.css">
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
 
@@ -134,7 +135,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Apple / iOS Frosted Glass Contextual Detail Header -->
     <header class="sticky top-0 z-50 bg-surface-container-lowest/75 backdrop-blur-xl border-b border-outline-variant/40">
       <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-3">
-        <a href="../portfolio-home/PortfolioHome.html#projects" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-secondary ios-spring whitespace-nowrap shrink-0">
+        <a href="/#projects" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant hover:text-secondary ios-spring whitespace-nowrap shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span class="hidden sm:inline">Back to Projects</span>
           <span class="sm:hidden">Back</span>
@@ -143,13 +144,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="hidden md:inline font-mono text-label-sm text-secondary px-3 py-1 rounded-full bg-surface-container/80 border border-outline-variant/40 whitespace-nowrap">Featured Project 02 · PropReady</span>
 
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-          <a href="https://github.com/byuvaganeshpandy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/60 font-label text-label-lg active:scale-[0.97] ios-spring whitespace-nowrap">
+          <a href="https://github.com/byuvaganeshpandy/PropReady" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/60 font-label text-label-lg active:scale-[0.97] ios-spring whitespace-nowrap">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
-            <span>GitHub</span>
-          </a>
-          <a href="#demo-placeholder" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label text-label-lg active:scale-[0.97] ios-spring whitespace-nowrap">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-            <span>Live Demo</span>
+            <span>GitHub Repository</span>
           </a>
         </div>
       </div>
@@ -307,11 +304,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <footer class="border-t border-outline-variant/40 bg-surface-container-lowest py-8">
       <div class="max-w-7xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-4 text-on-surface-variant font-body text-body-sm">
         <span>PropReady — Featured Project 02 · B. Yuva Ganesh Pandy</span>
-        <a href="../portfolio-home/PortfolioHome.html#projects" class="text-secondary hover:underline">Return to Portfolio Home</a>
+        <a href="/#projects" class="text-secondary hover:underline">Return to Portfolio Home</a>
       </div>
     </footer>
   </div>
 
 
 
+  <script src="/public/js/animations.js" defer></script>
 </body></html>

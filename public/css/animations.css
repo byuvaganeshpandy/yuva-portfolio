@@ -1,0 +1,87 @@
+/* Cupertino Pro — Progressive Scroll-Triggered Animations
+ * Elements remain 100% visible if JavaScript fails or prefers-reduced-motion is enabled.
+ */
+
+@keyframes heroGlowDrift {
+  0%, 100% {
+    background-position: 0% 0%, 100% 0%, 0 0;
+  }
+  50% {
+    background-position: 6% 4%, 94% 6%, 0 0;
+  }
+}
+
+/* Base visible state when JS is disabled */
+.anim-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hidden initial state only once JS marks the document ready */
+.js-anim-ready .anim-reveal:not(.is-visible) {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.js-anim-ready .anim-reveal.anim-fade-up:not(.is-visible) {
+  transform: translate3d(0, 22px, 0);
+}
+
+.js-anim-ready .anim-reveal.anim-fade-in:not(.is-visible) {
+  transform: translate3d(0, 0, 0);
+}
+
+.js-anim-ready .anim-reveal.anim-scale-in:not(.is-visible) {
+  transform: translate3d(0, 14px, 0) scale(0.97);
+}
+
+.js-anim-ready .anim-reveal.anim-slide-right:not(.is-visible) {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.js-anim-ready .anim-reveal.anim-slide-left:not(.is-visible) {
+  transform: translate3d(18px, 0, 0);
+}
+
+/* Smooth Apple-grade spring deceleration when revealed */
+.js-anim-ready .anim-reveal {
+  transition-property: opacity, transform;
+  transition-duration: 620ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--anim-delay, 0ms);
+}
+
+.js-anim-ready .anim-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle ambient drift on hero mesh background */
+.js-anim-ready .bg-hero-mesh {
+  animation: heroGlowDrift 18s ease-in-out infinite;
+}
+
+/* Consistent focus ring for keyboard accessibility on action links */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #AAC7FF;
+  outline-offset: 2px;
+}
+
+/* Strictly respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .js-anim-ready .anim-reveal,
+  .js-anim-ready .anim-reveal:not(.is-visible),
+  .js-anim-ready .anim-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .js-anim-ready .bg-hero-mesh {
+    animation: none !important;
+  }
+}
