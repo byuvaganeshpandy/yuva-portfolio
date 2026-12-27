@@ -180,23 +180,39 @@
     // Play-once IntersectionObserver (zero scroll event listeners for max 60fps performance)
     const observer = new IntersectionObserver(
       function (entries) {
+        let highestRevealedBottom = -Infinity;
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
+          // Reveal elements entering viewport OR jumped past above the viewport (e.g. navbar anchor links)
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
             revealElement(entry.target);
             observer.unobserve(entry.target);
+            if (entry.boundingClientRect.bottom > highestRevealedBottom) {
+              highestRevealedBottom = entry.boundingClientRect.bottom;
+            }
           }
         });
+        // Also ensure no earlier element above the current viewport stays stuck at opacity: 0
+        if (highestRevealedBottom > -Infinity) {
+          targets.forEach(function (el) {
+            if (el.classList.contains('is-visible')) return;
+            if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+              revealElement(el);
+              observer.unobserve(el);
+            }
+          });
+        }
       },
       {
-        threshold: 0.1,
-        rootMargin: '0px 0px -48px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -36px 0px',
       }
     );
 
     const vh = window.innerHeight || document.documentElement.clientHeight || 800;
     targets.forEach(function (el) {
       const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.92 && rect.bottom > 0) {
+      // Reveal elements already inside OR above the viewport on initial load
+      if (rect.top < vh * 0.95) {
         revealElement(el);
       } else {
         observer.observe(el);
