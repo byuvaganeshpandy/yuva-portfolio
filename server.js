@@ -29,6 +29,7 @@ function createApp() {
   );
 
   app.use('/public', express.static(PUBLIC_DIR));
+  app.use('/resume', express.static(path.join(PUBLIC_DIR, 'resume')));
   app.use('/images', express.static(path.join(HOME_DIR, 'images')));
 
   app.get('/jobaresure-detail/JobAreSureDetail.html', (req, res) => {

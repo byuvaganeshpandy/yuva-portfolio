@@ -35,6 +35,7 @@ test('All portfolio routes and static assets return 200', async () => {
       '/public/css/animations.css',
       '/public/js/animations.js',
       '/public/js/contact-panel.js',
+      '/resume/Yuva_Ganesh_Resume.pdf',
       '/images/about-portrait.webp',
       '/images/about-portrait.png',
       '/images/image_1.png',
@@ -88,6 +89,10 @@ test('Home page has no unfinished placeholders, old contact form, or outdated Li
   assert.ok(html.includes('/images/about-portrait.webp'));
   assert.ok(html.includes('/images/about-portrait.png'));
   assert.ok(!html.includes('data:image/'));
+
+  // Direct resume PDF download link
+  assert.ok(html.includes('href="/resume/Yuva_Ganesh_Resume.pdf"'));
+  assert.ok(html.includes('download="Yuva_Ganesh_Resume.pdf"'));
 });
 
 test('PropReady detail page has verified PaddleOCR + PyMuPDF and no placeholders', () => {

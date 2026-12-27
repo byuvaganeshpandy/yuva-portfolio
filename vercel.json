@@ -44,6 +44,10 @@
       "dest": "/public/$1"
     },
     {
+      "src": "^/resume/(.*)$",
+      "dest": "/public/resume/$1"
+    },
+    {
       "src": "^/images/(.*)$",
       "dest": "/stitch_yuva_ganesh_pandy_portfolio/b._yuva_ganesh_pandy_portfolio_home/images/$1"
     },
