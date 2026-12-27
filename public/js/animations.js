@@ -143,21 +143,7 @@
       });
     }
 
-    // 7. Contact section — smooth entrance
-    const contact = document.querySelector('#contact');
-    if (contact) {
-      contact.querySelectorAll('h2').forEach(function (h) {
-        register(h, 'anim-fade-up', 0);
-        if (h.nextElementSibling && h.nextElementSibling.tagName === 'P') {
-          register(h.nextElementSibling, 'anim-fade-up', 70);
-        }
-      });
-      contact.querySelectorAll('.rounded-xl').forEach(function (card, i) {
-        register(card, i === 0 ? 'anim-slide-right' : 'anim-slide-left', i * 100);
-      });
-    }
-
-    // 8. Project detail pages (when not on home page)
+    // 7. Project detail pages (when not on home page)
     if (!hero) {
       const mainBlocks = document.querySelectorAll('main section, main article, main .rounded-xl');
       mainBlocks.forEach(function (block, i) {

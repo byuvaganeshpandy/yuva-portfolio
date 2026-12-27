@@ -169,11 +169,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="#experience" class="px-3 py-1 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface ios-spring">Experience</a>
           <a href="#education" class="px-3 py-1 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface ios-spring">Education</a>
           <a href="#achievements" class="px-3 py-1 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface ios-spring">Achievements</a>
-          <a href="#contact" class="px-3 py-1 rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface ios-spring">Contact</a>
         </nav>
 
         <div class="flex items-center gap-3">
-          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary active:scale-[0.97] ios-spring font-label text-label-lg">
+          <a href="mailto:b.yuva5001@gmail.com" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary active:scale-[0.97] ios-spring font-label text-label-lg">
             <span>Get in Touch</span>
           </a>
           <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/60 hover:text-on-surface ios-spring">
@@ -191,7 +190,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="#experience" class="font-label text-label-lg text-on-surface-variant py-1">Experience</a>
         <a href="#education" class="font-label text-label-lg text-on-surface-variant py-1">Education</a>
         <a href="#achievements" class="font-label text-label-lg text-on-surface-variant py-1">Achievements</a>
-        <a href="#contact" class="font-label text-label-lg text-on-surface-variant py-1">Contact</a>
       </nav>
     </header>
 
@@ -244,12 +242,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
               </a>
 
-              <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-surface-container text-on-surface border border-outline-variant/60 hover:border-primary/60 hover:bg-surface-container-high active:scale-[0.97] ios-spring">
+              <a href="#about" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-surface-container text-on-surface border border-outline-variant/60 hover:border-primary/60 hover:bg-surface-container-high active:scale-[0.97] ios-spring">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Resume</span>
               </a>
 
-              <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-surface-container text-on-surface border border-outline-variant/60 hover:border-primary/60 hover:bg-surface-container-high active:scale-[0.97] ios-spring">
+              <a href="mailto:b.yuva5001@gmail.com" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-surface-container text-on-surface border border-outline-variant/60 hover:border-primary/60 hover:bg-surface-container-high active:scale-[0.97] ios-spring">
                 <span data-design-text-token="label-lg" class="font-label text-label-lg">Contact Me</span>
               </a>
             </div>
@@ -296,9 +294,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-md text-on-surface-variant">
               Engineering systems that bridge machine learning research and production software.
             </p>
-            <!-- About Me Portrait -->
-            <div class="group aspect-square w-full max-w-xs rounded-xl overflow-hidden bg-surface-container border border-outline-variant/70 hover:border-primary/60 ios-spring shadow-lg">
-              <img src="/images/about-portrait.jpeg" alt="B. Yuva Ganesh Pandy — AI/ML Engineer and Full-Stack Developer" class="w-full h-full object-cover object-top ios-spring group-hover:scale-[1.03]" loading="lazy">
+            <!-- About Me Portrait (Background Removed) -->
+            <div class="group relative aspect-square w-full max-w-xs rounded-xl overflow-hidden border border-outline-variant/70 hover:border-primary/60 ios-spring shadow-lg" style="background: radial-gradient(circle at 50% 38%, rgba(62, 144, 255, 0.22), rgba(16, 19, 27, 0.96) 72%);">
+              <img src="/images/about-portrait.png" alt="B. Yuva Ganesh Pandy — AI/ML Engineer and Full-Stack Developer" class="w-full h-full object-contain object-bottom ios-spring group-hover:scale-[1.03] drop-shadow-[0_12px_28px_rgba(62,144,255,0.18)]" loading="lazy">
             </div>
           </div>
 
@@ -652,8 +650,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
                 <footer class="flex flex-wrap items-center gap-2 pt-3 border-t border-outline-variant/40">
-                  <a href="#contact" class="font-label text-label-lg text-primary hover:underline">View Details</a>
-                  <span class="text-outline">·</span>
                   <a href="https://github.com/byuvaganeshpandy" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">GitHub</a>
                 </footer>
               </article>
@@ -679,8 +675,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
                 <footer class="flex flex-wrap items-center gap-2 pt-3 border-t border-outline-variant/40">
-                  <a href="#contact" class="font-label text-label-lg text-primary hover:underline">View Details</a>
-                  <span class="text-outline">·</span>
                   <a href="https://github.com/byuvaganeshpandy" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">GitHub</a>
                 </footer>
               </article>
@@ -706,8 +700,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
                 <footer class="flex flex-wrap items-center gap-2 pt-3 border-t border-outline-variant/40">
-                  <a href="#contact" class="font-label text-label-lg text-primary hover:underline">View Details</a>
-                  <span class="text-outline">·</span>
                   <a href="https://github.com/byuvaganeshpandy" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">GitHub</a>
                 </footer>
               </article>
@@ -850,110 +842,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Contact Section -->
-      <section id="contact" class="py-section">
-        <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
-          <div class="lg:col-span-5 flex flex-col gap-6">
-            <div class="flex flex-col gap-2">
-              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Contact</h2>
-              <p class="font-body text-body-md text-on-surface-variant">
-                Open to AI/ML engineering, Python backend, and full-stack software development opportunities.
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
-              <a href="mailto:b.yuva5001@gmail.com" class="flex items-center gap-3 text-on-surface hover:text-primary ios-spring">
-                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">mail</span>
-                <div class="flex flex-col">
-                  <span class="font-mono text-label-sm text-on-surface-variant">Email</span>
-                  <span class="font-body text-body-md">b.yuva5001@gmail.com</span>
-                </div>
-              </a>
-
-              <a href="https://www.linkedin.com/in/b-yuva-ganesh-pandy-664822305" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-on-surface hover:text-primary ios-spring">
-                <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">link</span>
-                <div class="flex flex-col">
-                  <span class="font-mono text-label-sm text-on-surface-variant">LinkedIn</span>
-                  <span class="font-body text-body-md">linkedin.com/in/b-yuva-ganesh-pandy-664822305</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/byuvaganeshpandy" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-on-surface hover:text-primary ios-spring">
-                <span class="material-symbols-outlined text-tertiary text-title-md" aria-hidden="true">code</span>
-                <div class="flex flex-col">
-                  <span class="font-mono text-label-sm text-on-surface-variant">GitHub</span>
-                  <span class="font-body text-body-md">github.com/byuvaganeshpandy</span>
-                </div>
-              </a>
-
-              <div class="pt-2">
-                <a href="#resume-file" class="inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary/60 active:scale-[0.98] ios-spring font-label text-label-lg">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
-                  <span>Download Resume (Attach PDF)</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Contact Form -->
-          <div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 lg:p-8">
-            <form id="contact-form" class="flex flex-col gap-5" novalidate>
-              <!-- Honeypot field for spam protection (hidden from human users) -->
-              <div class="hidden" aria-hidden="true">
-                <label for="contact-website">Website</label>
-                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="flex flex-col gap-2">
-                  <label for="contact-name" class="font-label text-label-lg text-on-surface">Full Name <span class="text-error" aria-hidden="true">*</span></label>
-                  <input id="contact-name" name="fullName" type="text" required maxlength="120" autocomplete="name" placeholder="Recruiter or Engineering Lead" class="rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 font-body text-body-md px-4 py-2.5">
-                  <p id="error-contact-name" class="hidden font-body text-body-sm text-error"></p>
-                </div>
-                <div class="flex flex-col gap-2">
-                  <label for="contact-email" class="font-label text-label-lg text-on-surface">Email Address <span class="text-error" aria-hidden="true">*</span></label>
-                  <input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="name@company.com" class="rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 font-body text-body-md px-4 py-2.5">
-                  <p id="error-contact-email" class="hidden font-body text-body-sm text-error"></p>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="flex flex-col gap-2">
-                  <label for="contact-phone" class="font-label text-label-lg text-on-surface">Phone Number <span class="text-on-surface-variant font-normal text-body-sm">(Optional)</span></label>
-                  <input id="contact-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+91 98765 43210" class="rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 font-body text-body-md px-4 py-2.5">
-                  <p id="error-contact-phone" class="hidden font-body text-body-sm text-error"></p>
-                </div>
-                <div class="flex flex-col gap-2">
-                  <label for="contact-subject" class="font-label text-label-lg text-on-surface">Subject <span class="text-error" aria-hidden="true">*</span></label>
-                  <input id="contact-subject" name="subject" type="text" required maxlength="160" placeholder="AI/ML or Full-Stack Role Inquiry" class="rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 font-body text-body-md px-4 py-2.5">
-                  <p id="error-contact-subject" class="hidden font-body text-body-sm text-error"></p>
-                </div>
-              </div>
-
-              <div class="flex flex-col gap-2">
-                <label for="contact-message" class="font-label text-label-lg text-on-surface">Message / Project Requirements <span class="text-error" aria-hidden="true">*</span></label>
-                <textarea id="contact-message" name="message" rows="4" required maxlength="5000" placeholder="Share role details, project requirements, or interview availability..." class="rounded-lg bg-surface border border-outline-variant text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 font-body text-body-md px-4 py-2.5"></textarea>
-                <p id="error-contact-message" class="hidden font-body text-body-sm text-error"></p>
-              </div>
-
-              <!-- Cloudflare Turnstile widget (rendered dynamically when enabled) -->
-              <div id="turnstile-wrapper" class="hidden">
-                <div id="turnstile-container"></div>
-              </div>
-
-              <!-- Submission status notification -->
-              <div id="contact-status" class="hidden rounded-lg border px-4 py-3 font-body text-body-md" role="status" aria-live="polite"></div>
-
-              <div class="flex items-center justify-end">
-                <button id="contact-submit-btn" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary active:scale-[0.97] ios-spring font-label text-label-lg">
-                  <span id="contact-submit-spinner" class="hidden inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" aria-hidden="true"></span>
-                  <span id="contact-submit-label">Send Message</span>
-                  <span id="contact-submit-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </section>
     </main>
 
     <!-- Footer -->
@@ -995,8 +883,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
-
-
-  <script src="/public/js/contact.js" defer></script>
   <script src="/public/js/animations.js?v=2" defer></script>
 </body></html>
