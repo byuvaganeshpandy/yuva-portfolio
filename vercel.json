@@ -1,0 +1,86 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/**/*.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["src/**"]
+      }
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "stitch_yuva_ganesh_pandy_portfolio/b._yuva_ganesh_pandy_portfolio_home/code.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "stitch_yuva_ganesh_pandy_portfolio/b._yuva_ganesh_pandy_portfolio_home/images/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "stitch_yuva_ganesh_pandy_portfolio/jobaresure_project_detail/code.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "stitch_yuva_ganesh_pandy_portfolio/propready_project_detail/code.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "stitch_yuva_ganesh_pandy_portfolio/ultrasound_liver_disease_detection_project_detail/code.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/api/contact/config/?$",
+      "dest": "/api/contact/config.js"
+    },
+    {
+      "src": "^/api/contact/?$",
+      "dest": "/api/contact.js"
+    },
+    {
+      "src": "^/api/health/?$",
+      "dest": "/api/health.js"
+    },
+    {
+      "src": "^/public/(.*)$",
+      "dest": "/public/$1"
+    },
+    {
+      "src": "^/images/(.*)$",
+      "dest": "/stitch_yuva_ganesh_pandy_portfolio/b._yuva_ganesh_pandy_portfolio_home/images/$1"
+    },
+    {
+      "src": "^/jobaresure-detail/JobAreSureDetail\\.html$",
+      "dest": "/stitch_yuva_ganesh_pandy_portfolio/jobaresure_project_detail/code.html"
+    },
+    {
+      "src": "^/propready-detail/PropReadyDetail\\.html$",
+      "dest": "/stitch_yuva_ganesh_pandy_portfolio/propready_project_detail/code.html"
+    },
+    {
+      "src": "^/liver-detection-detail/LiverDetectionDetail\\.html$",
+      "dest": "/stitch_yuva_ganesh_pandy_portfolio/ultrasound_liver_disease_detection_project_detail/code.html"
+    },
+    {
+      "src": "^/$",
+      "dest": "/stitch_yuva_ganesh_pandy_portfolio/b._yuva_ganesh_pandy_portfolio_home/code.html"
+    }
+  ]
+}
