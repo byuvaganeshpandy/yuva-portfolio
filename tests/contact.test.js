@@ -407,6 +407,9 @@ test('9. Oversized payload is rejected with 413 and home page serves with form',
     assert.ok(!homeHtml.includes('id="contact-form"'));
     assert.ok(!homeHtml.includes('/public/js/contact.js'));
     assert.ok(homeHtml.includes('/images/about-portrait.png'));
+    assert.ok(homeHtml.includes('id="get-in-touch-panel"'));
+    assert.ok(homeHtml.includes('/public/js/contact-panel.js'));
+    assert.ok(!homeHtml.includes('data:image/'));
   } finally {
     await srv.close();
     restore();
