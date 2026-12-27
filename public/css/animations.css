@@ -19,7 +19,7 @@ body {
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 26px, 0);
+    transform: translate3d(0, 45px, 0);
   }
   to {
     opacity: 1;
@@ -27,10 +27,10 @@ body {
   }
 }
 
-@keyframes heroScaleIn {
+@keyframes heroScaleUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.95);
+    transform: translate3d(0, 20px, 0) scale(0.96);
   }
   to {
     opacity: 1;
@@ -38,55 +38,56 @@ body {
   }
 }
 
-/* Above-the-fold Hero animations run via pure CSS keyframes (no JS race condition) */
+/* Above-the-fold Hero animations via pure CSS keyframes (no JS race condition) */
 .js-anim-ready .anim-hero-up {
   opacity: 0;
-  animation: heroFadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) forwards;
+  animation: heroFadeUp 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 0ms) forwards;
   will-change: opacity, transform;
 }
 
 .js-anim-ready .anim-hero-scale {
   opacity: 0;
-  animation: heroScaleIn 780ms cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 120ms) forwards;
+  animation: heroScaleUp 860ms cubic-bezier(0.22, 1, 0.36, 1) var(--anim-delay, 120ms) forwards;
   will-change: opacity, transform;
 }
 
-/* Base visible state when JS is disabled */
+/* Base visible state when JS is disabled or unsupported */
 .anim-reveal {
   opacity: 1;
   transform: none;
 }
 
-/* Hidden initial state only once JS marks the document ready */
+/* Hidden initial state only once JS marks document ready */
 .js-anim-ready .anim-reveal:not(.is-visible) {
   opacity: 0;
   will-change: opacity, transform;
 }
 
+/* Requested animation variants */
 .js-anim-ready .anim-reveal.anim-fade-up:not(.is-visible) {
-  transform: translate3d(0, 32px, 0);
+  transform: translate3d(0, 45px, 0);
 }
 
 .js-anim-ready .anim-reveal.anim-fade-in:not(.is-visible) {
   transform: translate3d(0, 0, 0);
 }
 
-.js-anim-ready .anim-reveal.anim-scale-in:not(.is-visible) {
-  transform: translate3d(0, 18px, 0) scale(0.96);
+.js-anim-ready .anim-reveal.anim-slide-left:not(.is-visible) {
+  transform: translate3d(28px, 0, 0);
 }
 
 .js-anim-ready .anim-reveal.anim-slide-right:not(.is-visible) {
-  transform: translate3d(-24px, 0, 0);
+  transform: translate3d(-28px, 0, 0);
 }
 
-.js-anim-ready .anim-reveal.anim-slide-left:not(.is-visible) {
-  transform: translate3d(24px, 0, 0);
+.js-anim-ready .anim-reveal.anim-scale-up:not(.is-visible) {
+  transform: translate3d(0, 0, 0) scale(0.96);
 }
 
-/* Smooth Apple-grade spring reveal — preserves .ios-spring hover colors/borders */
+/* Smooth 800ms deceleration — preserves .ios-spring hover colors/borders */
 .js-anim-ready .anim-reveal {
   transition-property: opacity, transform, background-color, border-color, color;
-  transition-duration: 680ms, 680ms, 280ms, 280ms, 280ms;
+  transition-duration: 800ms, 800ms, 280ms, 280ms, 280ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--anim-delay, 0ms), var(--anim-delay, 0ms), 0ms, 0ms, 0ms;
 }
@@ -96,7 +97,7 @@ body {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Once revealed, reset transform/opacity delay so hover interactions feel instant */
+/* Once revealed, clear delay & will-change so hover micro-interactions stay instant */
 .js-anim-ready .anim-reveal.is-visible.anim-done {
   transition-duration: 300ms;
   transition-delay: 0ms;
