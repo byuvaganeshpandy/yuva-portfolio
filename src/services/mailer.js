@@ -92,10 +92,28 @@ async function sendEnquiryEmail(enquiryData, options = {}) {
     body = null;
   }
 
-  if (!response.ok || !body || !body.id) {
-    const err = new Error(`Resend API error (HTTP ${response.status}).`);
+  if (!response.ok || (body && body.error) || !body || !body.id) {
+    let stage = 'provider_error';
+    if (response.status === 401 || response.status === 403) {
+      stage = 'auth_error';
+    } else if (response.status === 422 || response.status === 400) {
+      stage = 'sender_or_validation_error';
+    }
+
+    if (process.env.NODE_ENV !== 'test') {
+      console.error(
+        `[mailer] stage=${stage} status=${response.status} hasBodyError=${Boolean(body && body.error)}`
+      );
+    }
+
+    const err = new Error(`Resend API error (stage=${stage}, HTTP ${response.status}).`);
     err.status = 502;
-    err.code = 'MAIL_PROVIDER_ERROR';
+    err.code =
+      stage === 'auth_error'
+        ? 'MAIL_AUTH_ERROR'
+        : stage === 'sender_or_validation_error'
+          ? 'MAIL_SENDER_ERROR'
+          : 'MAIL_PROVIDER_ERROR';
     err.publicMessage =
       'The email service could not accept your message right now. Please try again later.';
     err.providerStatus = response.status;

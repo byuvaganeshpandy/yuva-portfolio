@@ -642,3 +642,52 @@ test('Mailer supports CONTACT_TO_EMAIL environment variable', () => {
   }
 });
 
+test('Mailer treats Resend 401 auth failure and 422 sender rejection as safe errors', async () => {
+  const { sendEnquiryEmail } = require('../src/services/mailer');
+  const restore = setEnv({
+    NODE_ENV: 'test',
+    RESEND_API_KEY: 're_invalid_mock_key',
+    CONTACT_TO_EMAIL: 'destination@example.com',
+    CONTACT_FROM_EMAIL: 'Unverified <contact@unverified.example>',
+  });
+  try {
+    await assert.rejects(
+      () =>
+        sendEnquiryEmail(VALID_PAYLOAD, {
+          fetchImpl: async () => ({
+            ok: false,
+            status: 401,
+            json: async () => ({ name: 'validation_error', message: 'API key is invalid' }),
+          }),
+        }),
+      (err) => err.code === 'MAIL_AUTH_ERROR' && err.status === 502 && !err.publicMessage.includes('re_invalid')
+    );
+
+    await assert.rejects(
+      () =>
+        sendEnquiryEmail(VALID_PAYLOAD, {
+          fetchImpl: async () => ({
+            ok: false,
+            status: 422,
+            json: async () => ({ name: 'validation_error', message: 'Domain not verified' }),
+          }),
+        }),
+      (err) => err.code === 'MAIL_SENDER_ERROR' && err.status === 502
+    );
+
+    await assert.rejects(
+      () =>
+        sendEnquiryEmail(VALID_PAYLOAD, {
+          fetchImpl: async () => ({
+            ok: true,
+            status: 200,
+            json: async () => ({ error: { message: 'Unexpected provider error' } }),
+          }),
+        }),
+      (err) => err.status === 502
+    );
+  } finally {
+    restore();
+  }
+});
+
