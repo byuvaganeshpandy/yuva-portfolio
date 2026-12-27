@@ -260,17 +260,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
 
-          <div class="lg:col-span-6 bg-surface-container-low border border-dashed border-tertiary/60 rounded-xl p-6 flex flex-col gap-3">
+          <div class="lg:col-span-6 bg-surface-container-low border border-tertiary/40 rounded-xl p-6 flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
-              <h2 class="font-headline text-headline-md text-on-surface">Actual OCR Engines &amp; Models</h2>
-              <span class="font-mono text-label-sm text-tertiary px-2.5 py-1 rounded-full bg-tertiary-container/30 border border-tertiary/30">Editable Placeholder</span>
+              <h2 class="font-headline text-headline-md text-on-surface">OCR Engine &amp; Retrieval Pipeline</h2>
+              <span class="font-mono text-label-sm text-tertiary px-2.5 py-1 rounded-full bg-tertiary-container/30 border border-tertiary/30">Verified from Repo</span>
             </div>
             <p class="font-body text-body-sm text-on-surface-variant">
-              Insert verified OCR engine and model labels directly from the PropReady codebase once confirmed (e.g., separate labels per verified engine and supported language scope).
+              Uses a page-aware local OCR pipeline integrating PaddleOCR and PyMuPDF to extract text with bounding boxes, confidence scores, and page-level evidence tracing, paired with FAISS local vector embeddings.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="font-mono text-label-sm px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant border border-dashed border-outline-variant">[Verified OCR Engine 01]</span>
-              <span class="font-mono text-label-sm px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant border border-dashed border-outline-variant">[Verified Model / Pipeline 02]</span>
+              <span class="font-mono text-label-sm px-3 py-1 rounded-full bg-surface-container-high text-tertiary border border-tertiary/30">PaddleOCR</span>
+              <span class="font-mono text-label-sm px-3 py-1 rounded-full bg-surface-container-high text-secondary border border-outline-variant/50">PyMuPDF</span>
+              <span class="font-mono text-label-sm px-3 py-1 rounded-full bg-surface-container-high text-primary border border-outline-variant/50">FAISS</span>
             </div>
           </div>
         </div>
